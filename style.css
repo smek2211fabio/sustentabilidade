@@ -1,0 +1,209 @@
+/* === ESTILOS GERAIS - APLICAM A TODA A PÁGINA === */
+/* Aqui a gente "zera" algumas configurações padrão do navegador e define as fontes */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Faz com que o padding não aumente a largura dos elementos */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte mais moderna */
+    line-height: 1.6; /* Espaçamento entre linhas */
+    color: #333; /* Cor do texto padrão (cinza escuro) */
+    background-color: #f4f4f4; /* Cor de fundo geral (cinza claro) */
+}
+
+.container {
+    max-width: 1100px; /* Largura máxima do conteúdo */
+    margin: 0 auto; /* Centraliza o container na página */
+    padding: 0 20px; /* Dá um espaçamento nas laterais em telas pequenas */
+}
+
+/* === CABEÇALHO E MENU (Verde e Preto) === */
+header {
+    background-color: #000000; /* Preto */
+    color: white;
+    padding: 15px 0;
+    position: sticky; /* Faz o menu "grudar" no topo quando rolamos a página */
+    top: 0;
+    width: 100%;
+    z-index: 100; /* Garante que o menu fique por cima de outros elementos */
+    border-bottom: 3px solid #27ae60; /* Detalhe verde no rodapé do menu */
+}
+
+header .container {
+    display: flex; /* Usa flexbox para alinhar logo e menu */
+    justify-content: space-between; /* Joga a logo para esquerda e o menu para direita */
+    align-items: center; /* Alinha verticalmente no centro */
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 300;
+}
+
+.logo span {
+    color: #27ae60; /* Verde para destacar a palavra "Sustentável" */
+    font-weight: 700;
+    margin-left: 5px;
+}
+
+.menu {
+    list-style: none; /* Tira as bolinhas da lista */
+    display: flex;
+    flex-wrap: wrap; /* Permite que os itens do menu quebrem para a linha de baixo em telas pequenas */
+    justify-content: center;
+}
+
+.menu li {
+    margin-left: 20px; /* Espaço entre os itens do menu */
+}
+
+.menu li a {
+    color: white;
+    text-decoration: none; /* Tira o sublinhado do link */
+    font-weight: 500;
+    padding: 5px 0;
+    transition: color 0.3s ease; /* Efeito suave ao passar o mouse */
+    font-size: 0.9rem;
+}
+
+.menu li a:hover {
+    color: #27ae60; /* Fica verde quando o mouse passa por cima */
+    border-bottom: 2px solid #27ae60; /* Efeito de "sublinhado" verde */
+}
+
+/* === ESTILO DAS SEÇÕES (SLIDES) === */
+.slide {
+    padding: 60px 0; /* Espaçamento interno (em cima/embaixo) */
+    border-bottom: 1px solid #ddd; /* Linha fina para separar os "slides" */
+}
+
+/* Estilo especial para a introdução */
+.intro {
+    background-color: #000000; /* Fundo preto */
+    color: white;
+    text-align: center;
+}
+
+.intro h2 {
+    color: #27ae60; /* Título verde */
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.intro .subtitle {
+    font-size: 1.2rem;
+    color: #f4f4f4;
+    margin-bottom: 20px;
+}
+
+/* Títulos das seções (h3) */
+.slide h3 {
+    font-size: 2rem;
+    color: #27ae60; /* Verde */
+    margin-bottom: 20px;
+    border-left: 5px solid #000000; /* Detalhe preto na lateral */
+    padding-left: 15px;
+}
+
+/* Listas (os bullet points) */
+.slide ul {
+    list-style-position: inside; /* Bullet fica dentro do bloco de texto */
+    margin-left: 20px;
+}
+
+.slide li {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+/* Botão interativo */
+button {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    cursor: pointer; /* Muda o cursor para "mãozinha" */
+    margin-top: 20px;
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Animação suave */
+}
+
+button:hover {
+    background-color: #1e8449; /* Verde mais escuro ao passar o mouse */
+    transform: scale(1.05); /* Aumenta levemente o botão */
+}
+
+#areaDaMensagem {
+    margin-top: 15px;
+    font-weight: bold;
+    min-height: 30px; /* Reserva um espaço para a mensagem aparecer */
+    color: #27ae60;
+}
+
+/* === RODAPÉ === */
+footer {
+    background-color: #000000; /* Preto */
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* === DESIGN RESPONSIVO (Media Queries) === */
+/* Para tablets (telas menores que 768px) */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column; /* Logo e menu um embaixo do outro */
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+
+    .menu li {
+        margin: 5px 10px; /* Ajusta o espaçamento do menu */
+    }
+
+    .intro h2 {
+        font-size: 2rem; /* Reduz o tamanho do título */
+    }
+
+    .slide h3 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Para celulares (telas menores que 480px) */
+@media (max-width: 480px) {
+    .menu {
+        flex-direction: column; /* Itens do menu em coluna */
+        align-items: center;
+    }
+
+    .menu li {
+        margin: 5px 0; /* Ajusta o espaçamento */
+    }
+
+    .intro h2 {
+        font-size: 1.6rem;
+    }
+
+    .slide h3 {
+        font-size: 1.5rem;
+    }
+
+    .slide li {
+        font-size: 1rem; /* Texto um pouco menor */
+    }
+}
